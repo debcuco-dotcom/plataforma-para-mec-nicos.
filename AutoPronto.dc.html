@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A227;--gold-hover:#D4AA2D;--gold-deep:#A8841C;--ink:#111111;--white:#fff;--cream:#F8F7F3;--hyrox:#CD4834;--wellness:#2882B9;--combat:#7C3AD2;--pilates:#169365;--ink-90:rgba(17,17,17,.9);--ink-65:rgba(17,17,17,.65);--ink-55:rgba(17,17,17,.55);--ink-45:rgba(17,17,17,.45);--ink-40:rgba(17,17,17,.4);--ink-35:rgba(17,17,17,.35);--border-subtle:rgba(17,17,17,.08);--border-default:rgba(17,17,17,.12);--border-strong:rgba(17,17,17,.2);--border-gold:rgba(201,162,39,.4);--font-display:'Barlow Condensed',sans-serif;--font-body:'Barlow',sans-serif;--container:1200px;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;}
+a{color:var(--gold);text-decoration:none;}
+a:hover{color:var(--gold-deep);}
+input,select,textarea,button{font-family:inherit;}
+::placeholder{color:var(--ink-35);}
+@keyframes afpulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.8);}}
+@keyframes afping{0%{box-shadow:0 0 0 0 rgba(205,72,52,.45);}70%{box-shadow:0 0 0 14px rgba(205,72,52,0);}100%{box-shadow:0 0 0 0 rgba(205,72,52,0);}}
+@keyframes afup{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+</style>
+</helmet>
+<template id="__bundler_thumbnail" data-bg-color="#111111">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#111111"/>
+    <rect x="500" y="300" width="200" height="200" rx="44" fill="#C9A227"/>
+    <path d="M636 350 566 434h63l-7 66 70-84h-63l7-82z" fill="#111111"/>
+  </svg>
+</template>
+<div style="min-height:100vh;font-family:var(--font-body);--gold:{{ accent }};--accent:{{ accent }}">
+
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<div>
+  <!-- NAV -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle)">
+    <div style="max-width:var(--container);margin:0 auto;height:72px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:flex;align-items:center;gap:11px;cursor:pointer" onClick="{{ goHome }}">
+        <div style="width:34px;height:34px;border-radius:8px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+        <div style="line-height:1">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)">{{ brandName }}</div>
+          <div style="font-family:var(--font-display);font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-40)">{{ brandTag }}</div>
+        </div>
+      </div>
+      <nav style="display:flex;align-items:center;gap:30px">
+        <a href="#svc" style="font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-65)">{{ t.navServices }}</a>
+        <a href="#how" style="font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-65)">{{ t.navHow }}</a>
+        <a href="#cat" style="font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-65)">{{ t.navCat }}</a>
+        <span onClick="{{ goMechanic }}" style="font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-65);cursor:pointer">{{ t.navMech }}</span>
+        <div style="display:flex;border:1px solid var(--border-default);border-radius:4px;overflow:hidden">
+          <button onClick="{{ setPT }}" style="border:none;padding:6px 9px;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;background:{{ ptBg }};color:{{ ptColor }}" style-hover="opacity:.85">PT</button>
+          <button onClick="{{ setEN }}" style="border:none;padding:6px 9px;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;background:{{ enBg }};color:{{ enColor }}" style-hover="opacity:.85">EN</button>
+        </div>
+        <button onClick="{{ startRequestBtn }}" style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);border:none;font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;border-radius:4px;cursor:pointer;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-1px);box-shadow:0 8px 20px rgba(201,162,39,.35)">{{ t.ctaRequest }}</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;overflow:hidden;background:var(--white);background-image:repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(201,162,39,.02) 40px,rgba(201,162,39,.02) 41px);padding:96px 40px 88px">
+    <div style="position:absolute;top:30%;left:24%;width:900px;height:700px;background:radial-gradient(ellipse,rgba(201,162,39,.09) 0%,transparent 62%);transform:translate(-50%,-50%);pointer-events:none"></div>
+    <div style="max-width:var(--container);margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border-gold);border-radius:4px;padding:7px 15px;margin-bottom:30px">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--hyrox);animation:afpulse 1.8s ease-in-out infinite"></span>
+          <span style="font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-65)">{{ t.heroBadge }}</span>
+        </div>
+        <h1 style="font-family:var(--font-display);font-size:clamp(52px,6.4vw,92px);font-weight:800;line-height:.9;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);margin:0 0 24px">{{ t.heroT1 }}<br><span style="color:var(--gold)">{{ t.heroTG }}</span></h1>
+        <div style="width:70px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin-bottom:24px"></div>
+        <p style="font-size:18px;font-weight:300;color:var(--ink-55);max-width:480px;line-height:1.7;margin:0 0 36px">{{ t.heroSub }}</p>
+        <div style="display:flex;gap:13px;flex-wrap:wrap">
+          <button onClick="{{ startRequestBtn }}" style="display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:var(--ink);border:none;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:.09em;text-transform:uppercase;padding:16px 30px;border-radius:4px;cursor:pointer;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,162,39,.38)">{{ t.heroCta }}</button>
+          <button onClick="{{ heroEmergBtn }}" style="display:inline-flex;align-items:center;gap:9px;background:var(--hyrox);color:var(--white);border:none;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:.09em;text-transform:uppercase;padding:16px 28px;border-radius:4px;cursor:pointer;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-2px);box-shadow:0 10px 26px rgba(205,72,52,.4)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>{{ t.heroEmerg }}</button>
+        </div>
+      </div>
+      <!-- mini map card -->
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border-default);box-shadow:0 24px 60px rgba(17,17,17,.14);background:#EEEBE3;aspect-ratio:4/3;background-image:linear-gradient(rgba(17,17,17,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,.05) 1px,transparent 1px);background-size:34px 34px">
+        <div style="position:absolute;top:30%;left:12%;width:64%;height:5px;background:rgba(201,162,39,.5);border-radius:3px;transform:rotate(-14deg)"></div>
+        <div style="position:absolute;top:58%;left:8%;width:80%;height:5px;background:rgba(17,17,17,.1);border-radius:3px;transform:rotate(6deg)"></div>
+        <div style="position:absolute;top:48%;left:47%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--hyrox);color:#fff;display:flex;align-items:center;justify-content:center;animation:afping 1.8s ease-out infinite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+        </div>
+        <div style="position:absolute;top:24%;left:74%;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-deep);box-shadow:0 4px 10px rgba(0,0,0,.12)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+        <div style="position:absolute;top:70%;left:28%;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--wellness);display:flex;align-items:center;justify-content:center;color:var(--wellness);box-shadow:0 4px 10px rgba(0,0,0,.12);font-size:11px;font-weight:800">3</div>
+        <div style="position:absolute;left:16px;bottom:16px;right:16px;background:rgba(255,255,255,.95);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:11px;box-shadow:0 8px 22px rgba(0,0,0,.12)">
+          <div style="width:34px;height:34px;border-radius:8px;background:var(--hyrox);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"></rect><line x1="23" y1="10" x2="23" y2="14"></line></svg></div>
+          <div style="min-width:0">
+            <div style="font-family:var(--font-display);font-size:14px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.1">3 <span style="color:var(--ink-45)">mecânicos</span></div>
+            <div style="font-size:12px;color:var(--ink-45)">a ~2 km · chegada em ~15 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:var(--container);margin:56px auto 0;display:flex;flex-wrap:wrap;gap:24px 52px;border-top:1px solid var(--border-subtle);padding-top:34px">
+      <sc-for list="{{ heroStats }}" as="st" hint-placeholder-count="4">
+        <div>
+          <div style="font-family:var(--font-display);font-size:40px;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.01em">{{ st.v }}</div>
+          <div style="font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40);margin-top:6px">{{ st.l }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="svc" style="background:var(--cream);padding:96px 40px">
+    <div style="max-width:var(--container);margin:0 auto">
+      <div style="margin-bottom:52px">
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px">{{ t.svcEyebrow }}</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(36px,4.6vw,58px);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:.94">{{ t.svcTitle }}</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+          <div onClick="{{ s.onGo }}" style="background:var(--white);border:1px solid var(--border-subtle);border-radius:14px;padding:30px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(17,17,17,.1);border-color:var(--border-default)">
+            <div style="position:absolute;top:0;left:0;width:100%;height:4px;background:{{ s.tone }}"></div>
+            <div style="width:52px;height:52px;border-radius:12px;background:{{ s.tone }};color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:20px">{{ s.icon }}</div>
+            <h3 style="font-family:var(--font-display);font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);margin:0 0 9px">{{ s.title }}</h3>
+            <p style="font-size:14.5px;color:var(--ink-55);line-height:1.65;margin:0 0 18px">{{ s.desc }}</p>
+            <span style="font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)">{{ t.svcCta }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="background:var(--white);padding:96px 40px">
+    <div style="max-width:var(--container);margin:0 auto">
+      <div style="text-align:center;margin-bottom:60px">
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px">{{ t.howEyebrow }}</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(36px,4.6vw,58px);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;color:var(--ink);margin:0;line-height:.94">{{ t.howTitle }}</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-subtle);border:1px solid var(--border-subtle);border-radius:14px;overflow:hidden">
+        <sc-for list="{{ howSteps }}" as="h" hint-placeholder-count="3">
+          <div style="background:var(--white);padding:44px 38px">
+            <div style="font-family:var(--font-display);font-size:56px;font-weight:800;color:rgba(201,162,39,.25);line-height:1;margin-bottom:16px">{{ h.n }}</div>
+            <h3 style="font-family:var(--font-display);font-size:23px;font-weight:700;text-transform:uppercase;color:var(--ink);margin:0 0 10px;letter-spacing:.01em">{{ h.t }}</h3>
+            <p style="font-size:15px;color:var(--ink-55);line-height:1.68;margin:0">{{ h.d }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="cat" style="background:var(--cream);padding:96px 40px">
+    <div style="max-width:var(--container);margin:0 auto">
+      <div style="margin-bottom:44px">
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px">{{ t.catEyebrow }}</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(36px,4.6vw,58px);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px;line-height:.94">{{ t.catTitle }}</h2>
+        <p style="font-size:16px;color:var(--ink-45);margin:0">{{ t.catSub }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px">
+        <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onGoLanding }}" style="background:var(--white);border:1px solid var(--border-subtle);border-radius:12px;padding:24px 18px;text-align:center;cursor:pointer;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-3px);box-shadow:0 12px 28px rgba(17,17,17,.1)">
+            <div style="width:46px;height:46px;border-radius:11px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:{{ c.tone }};background:rgba(17,17,17,.04)">{{ c.icon }}</div>
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)">{{ c.name }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR MECHANICS -->
+  <section style="background:var(--ink);padding:96px 40px">
+    <div style="max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div>
+        <div style="font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">{{ t.mechEyebrow }}</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(36px,4.4vw,56px);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;color:var(--white);margin:0 0 18px;line-height:.94">{{ t.mechTitle }}</h2>
+        <p style="font-size:16.5px;color:rgba(255,255,255,.6);line-height:1.7;margin:0 0 28px;max-width:460px">{{ t.mechSub }}</p>
+        <div style="display:flex;flex-direction:column;gap:13px;margin-bottom:34px">
+          <sc-for list="{{ mechBullets }}" as="b" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:22px;height:22px;border-radius:50%;background:rgba(201,162,39,.2);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <span style="font-size:15.5px;color:rgba(255,255,255,.82)">{{ b }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{ goMechanic }}" style="display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:var(--ink);border:none;font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:.09em;text-transform:uppercase;padding:16px 30px;border-radius:4px;cursor:pointer;transition:transform .18s,box-shadow .18s" style-hover="transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,162,39,.4)">{{ t.mechCta }} <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><path d="M12 5l7 7-7 7"></path></svg></button>
+      </div>
+      <!-- mechanic alert preview -->
+      <div style="background:#1B1B1B;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.45)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:var(--pilates);animation:afpulse 1.8s ease-in-out infinite"></span><span style="font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)">{{ t.mOnline }}</span></div>
+          <span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)">{{ t.mNewSec }}</span>
+        </div>
+        <div style="background:#242424;border:1px solid rgba(205,72,52,.4);border-radius:12px;padding:16px;animation:afping 2.4s ease-out infinite">
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:11px">
+            <div style="width:38px;height:38px;border-radius:9px;background:var(--hyrox);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="18" height="12" rx="2"></rect><line x1="23" y1="10" x2="23" y2="14"></line></svg></div>
+            <div style="flex:1;min-width:0"><div style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1">Emergência · Bateria</div><div style="font-size:12.5px;color:rgba(255,255,255,.5)">2,1 km · há 3 min</div></div>
+            <span style="font-family:var(--font-display);font-size:10px;font-weight:800;letter-spacing:.1em;background:var(--hyrox);color:#fff;padding:3px 8px;border-radius:4px">NOVO</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div style="flex:1;text-align:center;background:var(--pilates);color:#fff;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px;border-radius:6px">Aceitar</div>
+            <div style="flex:1;text-align:center;background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px;border-radius:6px">Recusar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#0C0C0C;padding:64px 40px 40px">
+    <div style="max-width:var(--container);margin:0 auto">
+      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)">
+        <div>
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px">
+            <div style="width:32px;height:32px;border-radius:8px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:20px;text-transform:uppercase;color:#fff">{{ brandName }}</div>
+          </div>
+          <p style="font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:280px;margin:0">{{ t.footTag }}</p>
+        </div>
+        <sc-for list="{{ footCols }}" as="col" hint-placeholder-count="3">
+          <div>
+            <div style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:16px">{{ col.h }}</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+                <span style="font-size:14px;color:rgba(255,255,255,.5);cursor:pointer">{{ it }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="padding-top:24px;font-size:13px;color:rgba(255,255,255,.4)">{{ t.footRights }}</div>
+    </div>
+  </footer>
+</div>
+</sc-if>
+
+<!-- ===================== REQUEST FLOW ===================== -->
+<sc-if value="{{ isRequest }}">
+<div style="min-height:100vh;background:var(--cream)">
+  <header style="background:var(--white);border-bottom:1px solid var(--border-subtle)">
+    <div style="max-width:720px;margin:0 auto;height:66px;padding:0 24px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onClick="{{ goHome }}">
+        <div style="width:30px;height:30px;border-radius:7px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+        <span style="font-family:var(--font-display);font-weight:800;font-size:18px;text-transform:uppercase;color:var(--ink)">{{ brandName }}</span>
+      </div>
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+      <button onClick="{{ cancelBtn }}" style="background:none;border:none;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-45);cursor:pointer">{{ t.cancel }}</button>
+    </div>
+  </header>
+
+  <div style="max-width:720px;margin:0 auto;padding:36px 24px 80px">
+    <!-- STEPPER -->
+    <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:36px">
+      <sc-for list="{{ stepList }}" as="sp" hint-placeholder-count="4">
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <div style="height:4px;border-radius:2px;background:{{ sp.activeColor }};transition:background .3s"></div>
+          <span style="font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-45)">{{ sp.num }}. {{ sp.label }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- STEP 1 SERVICE -->
+    <sc-if value="{{ isStep1 }}">
+    <div style="animation:afup .35s ease both">
+      <h2 style="font-family:var(--font-display);font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px;line-height:1">{{ t.s1t }}</h2>
+      <p style="font-size:15.5px;color:var(--ink-55);margin:0 0 26px">{{ t.s1s }}</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+          <div onClick="{{ s.onPick }}" style="display:flex;align-items:center;gap:16px;background:var(--white);border:2px solid {{ s.selColor }};border-radius:12px;padding:18px 20px;cursor:pointer;transition:border-color .18s,box-shadow .18s" style-hover="box-shadow:0 8px 22px rgba(17,17,17,.08)">
+            <div style="width:48px;height:48px;border-radius:11px;background:{{ s.tone }};color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ s.icon }}</div>
+            <div style="flex:1;min-width:0"><div style="font-family:var(--font-display);font-size:20px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.1">{{ s.title }}</div><div style="font-size:13.5px;color:var(--ink-55);margin-top:3px">{{ s.desc }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- STEP 2 PROBLEM -->
+    <sc-if value="{{ isStep2 }}">
+    <div style="animation:afup .35s ease both">
+      <h2 style="font-family:var(--font-display);font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px;line-height:1">{{ t.s2t }}</h2>
+      <p style="font-size:15.5px;color:var(--ink-55);margin:0 0 24px">{{ t.s2s }}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px">
+        <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.onPick }}" style="display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--white);border:2px solid {{ c.selColor }};border-radius:12px;padding:20px 12px;cursor:pointer;transition:border-color .18s,box-shadow .18s" style-hover="box-shadow:0 8px 22px rgba(17,17,17,.08)">
+            <div style="width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:{{ c.tone }};background:rgba(17,17,17,.04)">{{ c.icon }}</div>
+            <span style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)">{{ c.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <label style="display:block;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-65);margin-bottom:9px">{{ t.s2desc }}</label>
+      <textarea value="{{ reqProblem }}" onChange="{{ onProblem }}" placeholder="{{ t.s2ph }}" rows="3" style="width:100%;background:var(--white);border:1px solid var(--border-default);border-radius:11px;padding:14px 16px;font-size:15px;color:var(--ink);resize:vertical;outline:none;line-height:1.6" style-focus="border-color:var(--gold)"></textarea>
+      <div style="display:flex;gap:12px;margin-top:18px">
+        <div onClick="{{ setUrgN }}" style="flex:1;display:flex;align-items:center;gap:12px;background:var(--white);border:2px solid {{ urgNColor }};border-radius:11px;padding:14px 16px;cursor:pointer">
+          <span style="width:18px;height:18px;border-radius:50%;border:5px solid {{ urgNColor }};flex-shrink:0"></span>
+          <div><div style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1">{{ t.urgN }}</div><div style="font-size:12.5px;color:var(--ink-45)">{{ t.urgNd }}</div></div>
+        </div>
+        <div onClick="{{ setUrgU }}" style="flex:1;display:flex;align-items:center;gap:12px;background:var(--white);border:2px solid {{ urgUColor }};border-radius:11px;padding:14px 16px;cursor:pointer">
+          <span style="width:18px;height:18px;border-radius:50%;border:5px solid {{ urgUColor }};flex-shrink:0"></span>
+          <div><div style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;color:var(--hyrox);line-height:1">{{ t.urgU }}</div><div style="font-size:12.5px;color:var(--ink-45)">{{ t.urgUd }}</div></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- STEP 3 LOCATION -->
+    <sc-if value="{{ isStep3 }}">
+    <div style="animation:afup .35s ease both">
+      <h2 style="font-family:var(--font-display);font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px;line-height:1">{{ t.s3t }}</h2>
+      <p style="font-size:15.5px;color:var(--ink-55);margin:0 0 22px">{{ t.s3s }}</p>
+      <div style="display:flex;gap:10px;margin-bottom:18px">
+        <button onClick="{{ setLocMap }}" style="flex:1;background:{{ locMapBg }};color:var(--ink);border:1px solid var(--border-default);font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px;border-radius:9px;cursor:pointer">{{ t.locMap }}</button>
+        <button onClick="{{ setLocAddr }}" style="flex:1;background:{{ locAddrBg }};color:var(--ink);border:1px solid var(--border-default);font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px;border-radius:9px;cursor:pointer">{{ t.locAddr }}</button>
+      </div>
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border-default);background:#EEEBE3;height:260px;background-image:linear-gradient(rgba(17,17,17,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,.05) 1px,transparent 1px);background-size:34px 34px">
+        <div style="position:absolute;top:40%;left:6%;width:70%;height:5px;background:rgba(201,162,39,.5);border-radius:3px;transform:rotate(-10deg)"></div>
+        <div style="position:absolute;top:62%;left:10%;width:82%;height:5px;background:rgba(17,17,17,.1);border-radius:3px;transform:rotate(5deg)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center">
+          <div style="width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;animation:afping 1.9s ease-out infinite"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+        </div>
+        <div style="position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);border-radius:9px;padding:9px 13px;box-shadow:0 6px 16px rgba(0,0,0,.12)"><div style="font-family:var(--font-display);font-size:13px;font-weight:700;text-transform:uppercase;color:var(--ink)">{{ t.locHint }}</div><div style="font-size:12px;color:var(--pilates)">{{ t.locAcc }}</div></div>
+      </div>
+      <sc-if value="{{ locAddrOpen }}">
+        <input value="{{ reqAddress }}" onChange="{{ onAddress }}" placeholder="{{ t.locPh }}" style="width:100%;margin-top:16px;background:var(--white);border:1px solid var(--border-default);border-radius:11px;padding:14px 16px;font-size:15px;color:var(--ink);outline:none" style-focus="border-color:var(--gold)" />
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- STEP 4 CONFIRM -->
+    <sc-if value="{{ isStep4 }}">
+    <div style="animation:afup .35s ease both">
+      <h2 style="font-family:var(--font-display);font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px;line-height:1">{{ t.s4t }}</h2>
+      <p style="font-size:15.5px;color:var(--ink-55);margin:0 0 22px">{{ t.s4s }}</p>
+      <div style="background:var(--white);border:1px solid var(--border-subtle);border-radius:13px;padding:22px;margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-subtle)"><span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">{{ t.sumSvc }}</span><span style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;color:var(--ink)">{{ sumService }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-subtle)"><span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">{{ t.sumCat }}</span><span style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;color:var(--ink)">{{ sumCategory }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border-subtle)"><span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">{{ t.sumUrg }}</span><span style="font-family:var(--font-display);font-size:15px;font-weight:700;text-transform:uppercase;color:var(--ink)">{{ sumUrgency }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0"><span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">{{ t.sumLoc }}</span><span style="font-size:14.5px;color:var(--ink-65);text-align:right;max-width:60%">{{ sumLocation }}</span></div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <input value="{{ reqName }}" onChange="{{ onName }}" placeholder="{{ t.namePh }}" style="flex:1;background:var(--white);border:1px solid var(--border-default);border-radius:11px;padding:14px 16px;font-size:15px;color:var(--ink);outline:none" style-focus="border-color:var(--gold)" />
+        <input value="{{ reqPhone }}" onChange="{{ onPhone }}" placeholder="{{ t.phonePh }}" style="flex:1;background:var(--white);border:1px solid var(--border-default);border-radius:11px;padding:14px 16px;font-size:15px;color:var(--ink);outline:none" style-focus="border-color:var(--gold)" />
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- NAV BUTTONS -->
+    <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
+    <div style="display:flex;gap:12px;margin-top:32px">
+      <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}"><span style="flex:0"></span></sc-if>
+      <button onClick="{{ back }}" style="background:var(--white);border:1px solid var(--border-default);color:var(--ink-65);font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:15px 26px;border-radius:6px;cursor:pointer">{{ t.back }}</button>
+      <sc-if value="{{ isStep4 }}">
+        <button onClick="{{ submitBtn }}" style="flex:1;background:var(--gold);color:var(--ink);border:none;font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:15px;border-radius:6px;cursor:pointer;transition:box-shadow .18s" style-hover="box-shadow:0 10px 26px rgba(201,162,39,.4)">{{ t.submit }}</button>
+      </sc-if>
+      <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ true }}"><span style="display:none"></span></sc-if>
+      <button onClick="{{ nextBtn }}" style="flex:1;background:var(--ink);color:#fff;border:none;font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:15px;border-radius:6px;cursor:pointer;opacity:{{ canNextOpacity }}">{{ t.next }}</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <sc-if value="{{ isDone }}">
+    <div style="animation:afup .4s ease both;text-align:center;padding:30px 0">
+      <div style="width:84px;height:84px;border-radius:50%;background:rgba(22,147,101,.12);color:var(--pilates);display:flex;align-items:center;justify-content:center;margin:0 auto 22px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+      <h2 style="font-family:var(--font-display);font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin:0 0 12px">{{ t.okT }}</h2>
+      <p style="font-size:16px;color:var(--ink-55);line-height:1.7;max-width:440px;margin:0 auto 30px">{{ t.okS }}</p>
+      <div style="display:inline-flex;flex-direction:column;gap:11px;align-items:stretch">
+        <button onClick="{{ resetToMech }}" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--gold);color:var(--ink);border:none;font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:15px 32px;border-radius:6px;cursor:pointer" style-hover="box-shadow:0 10px 26px rgba(201,162,39,.4)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>{{ t.okMech }}</button>
+        <button onClick="{{ goHomeFromDone }}" style="background:none;border:none;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-45);cursor:pointer">{{ t.okHome }}</button>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===================== MECHANIC DASHBOARD ===================== -->
+<sc-if value="{{ isMechanic }}">
+<div style="min-height:100vh;background:#0E0E0E;color:#fff">
+  <header style="position:sticky;top:0;z-index:40;background:rgba(14,14,14,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1)">
+    <div style="max-width:var(--container);margin:0 auto;height:70px;padding:0 40px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:24px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:32px;height:32px;border-radius:8px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+          <div><div style="font-family:var(--font-display);font-weight:800;font-size:18px;text-transform:uppercase;color:#fff;line-height:1">{{ brandName }}</div><div style="font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">{{ t.mTitle }}</div></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div onClick="{{ toggleOnline }}" style="display:flex;align-items:center;gap:9px;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:7px 14px">
+          <span style="width:9px;height:9px;border-radius:50%;background:{{ mechOnlineColor }};box-shadow:0 0 0 3px rgba(22,147,101,.2)"></span>
+          <sc-if value="{{ mechOnlineBool }}" hint-placeholder-val="{{ true }}"><span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff">{{ t.mOnline }}</span></sc-if>
+          <sc-if value="{{ mechOfflineBool }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-40)">{{ t.mOffline }}</span></sc-if>
+        </div>
+        <div style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span style="position:absolute;top:-5px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--hyrox);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ newCount }}</span></div>
+        <button onClick="{{ goHome }}" style="background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:6px;cursor:pointer">{{ t.mBack }}</button>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:var(--container);margin:0 auto;padding:32px 40px 80px">
+    <!-- alert banner -->
+    <sc-if value="{{ hasNew }}">
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(205,72,52,.14);border:1px solid rgba(205,72,52,.4);border-radius:12px;padding:14px 18px;margin-bottom:26px;animation:afup .4s ease both">
+        <span style="width:11px;height:11px;border-radius:50%;background:var(--hyrox);flex-shrink:0;animation:afpulse 1.4s ease-in-out infinite"></span>
+        <span style="font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff">{{ alertText }}</span>
+      </div>
+    </sc-if>
+
+    <!-- stats -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:34px">
+      <sc-for list="{{ mechStats }}" as="ms" hint-placeholder-count="4">
+        <div style="background:#1A1A1A;border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:20px">
+          <div style="font-family:var(--font-display);font-size:34px;font-weight:800;color:#fff;line-height:1">{{ ms.v }}</div>
+          <div style="font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:6px">{{ ms.l }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- new requests -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <h3 style="font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:0">{{ t.mNewSec }}</h3>
+      <span style="min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--hyrox);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ newCount }}</span>
+    </div>
+    <sc-if value="{{ noNew }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#1A1A1A;border:1px dashed rgba(255,255,255,.14);border-radius:13px;padding:34px;text-align:center;font-size:15px;color:rgba(255,255,255,.45);margin-bottom:34px">{{ t.mEmpty }}</div>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:38px">
+      <sc-for list="{{ newReqs }}" as="r" hint-placeholder-count="2">
+        <div style="background:#1A1A1A;border:1px solid {{ r.tone }};border-radius:14px;padding:20px;animation:afup .4s ease both">
+          <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px">
+            <div style="width:46px;height:46px;border-radius:11px;background:{{ r.tone }};color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ r.icon }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px">
+                <span style="font-family:var(--font-display);font-size:19px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1">{{ r.svcLabel }} · {{ r.catLabel }}</span>
+                <span style="font-family:var(--font-display);font-size:10px;font-weight:800;letter-spacing:.1em;background:var(--hyrox);color:#fff;padding:3px 8px;border-radius:4px">{{ t.newTag }}</span>
+              </div>
+              <div style="font-size:13px;color:rgba(255,255,255,.45)">{{ r.dist }} km · {{ r.agoLabel }}</div>
+            </div>
+            <sc-if value="{{ r.isUrgent }}" hint-placeholder-val="{{ false }}"><span style="font-family:var(--font-display);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hyrox);border:1px solid rgba(205,72,52,.5);padding:4px 9px;border-radius:5px">{{ r.urgLabel }}</span></sc-if>
+          </div>
+          <p style="font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.6;margin:0 0 8px">{{ r.problem }}</p>
+          <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.4);font-size:13px;margin-bottom:16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>{{ r.address }}</div>
+          <div style="display:flex;gap:10px">
+            <button onClick="{{ r.onAccept }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pilates);color:#fff;border:none;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:13px;border-radius:8px;cursor:pointer" style-hover="filter:brightness(1.08)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{ t.accept }}</button>
+            <button onClick="{{ r.onDecline }}" style="background:transparent;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6);font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:13px 22px;border-radius:8px;cursor:pointer" style-hover="border-color:rgba(255,255,255,.4)">{{ t.decline }}</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- accepted jobs -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <h3 style="font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:0">{{ t.mActiveSec }}</h3>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ activeReqs }}" as="r" hint-placeholder-count="1">
+        <div style="background:#161616;border:1px solid rgba(22,147,101,.35);border-radius:13px;padding:16px 18px;display:flex;align-items:center;gap:14px">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.06);color:{{ r.tone }};display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ r.icon }}</div>
+          <div style="flex:1;min-width:0"><div style="font-family:var(--font-display);font-size:16px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1">{{ r.svcLabel }} · {{ r.catLabel }}</div><div style="font-size:12.5px;color:rgba(255,255,255,.42)">{{ r.dist }} km · {{ r.address }}</div></div>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pilates)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{ t.accepted }}</span>
+          <button style="display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--ink);border:none;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 15px;border-radius:7px;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"></path></svg>{{ t.navigate }}</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;brandName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;AutoPronto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2882B9&quot;,&quot;options&quot;:[&quot;#C9A227&quot;,&quot;#CD4834&quot;,&quot;#2882B9&quot;,&quot;#169365&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;},&quot;language&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;pt&quot;,&quot;options&quot;:[&quot;pt&quot;,&quot;en&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
+class Component extends DCLogic {
+  state = {
+    lang: 'pt',
+    screen: 'landing',
+    step: 1,
+    reqService: '',
+    reqCategory: '',
+    reqProblem: '',
+    reqUrgency: 'normal',
+    reqLocMode: 'map',
+    reqAddress: '',
+    reqName: '',
+    reqPhone: '',
+    mechOnline: true,
+    seq: 3,
+    requests: [
+      { id: 1, service: 'emergency', category: 'bateria', problem: 'O carro não arranca no parque, luzes fracas.', urgency: 'urgent', address: 'Rua da Beneficência 12, Lisboa', dist: '2.1', ago: 3, status: 'new', isNew: true },
+      { id: 2, service: 'tow', category: 'motor', problem: 'Fumo branco a sair do motor, veículo parado.', urgency: 'urgent', address: 'A5 saída 4, Oeiras', dist: '5.4', ago: 12, status: 'new', isNew: true },
+      { id: 3, service: 'home', category: 'pneu', problem: 'Pneu furado, preciso de troca no local.', urgency: 'normal', address: 'Av. da Liberdade 88, Lisboa', dist: '3.7', ago: 25, status: 'accepted', isNew: false },
+    ],
+  };
+
+  componentDidMount() {
+    const dl = this.props.language;
+    if (dl && dl !== this.state.lang) this.setState({ lang: dl });
+  }
+
+  get DICT() {
+    return {
+      pt: {
+        brandTag: 'Assistência automóvel',
+        navHow: 'Como funciona', navServices: 'Serviços', navCat: 'Problemas', navMech: 'Sou mecânico',
+        ctaRequest: 'Pedir assistência', ctaMechPanel: 'Painel do mecânico',
+        heroBadge: 'Assistência 24/7 em todo o país',
+        heroT1: 'Ajuda para o teu carro,', heroTG: 'onde quer que estejas.',
+        heroSub: 'Marca uma reparação, chama um mecânico ao domicílio ou pede reboque em minutos. Profissionais verificados perto de ti — sem chamadas intermináveis.',
+        heroCta: 'Pedir assistência', heroEmerg: 'Emergência agora',
+        stats: [ { v: '18 min', l: 'Tempo médio de chegada' }, { v: '340+', l: 'Mecânicos verificados' }, { v: '2 500', l: 'Oficinas parceiras' }, { v: '4,8★', l: 'Avaliação média' } ],
+        svcEyebrow: 'Serviços', svcTitle: 'Como te podemos ajudar', svcCta: 'Pedir →',
+        services: [
+          { t: 'Assistência', d: 'Marca uma reparação numa oficina parceira à hora que te der jeito.' },
+          { t: 'Emergência', d: 'Ajuda urgente na estrada, 24 horas por dia, 7 dias por semana.' },
+          { t: 'Mecânico ao domicílio', d: 'O profissional vai ter contigo, em casa ou na estrada.' },
+          { t: 'Reboque', d: 'Transporte seguro do teu veículo até à oficina.' },
+          { t: 'Oficinas próximas', d: 'Encontra e compara oficinas verificadas perto de ti.' },
+        ],
+        howEyebrow: 'Como funciona', howTitle: 'Ajuda em três passos',
+        howSteps: [
+          { t: 'Descreve o problema', d: 'Escolhe o serviço, a categoria da avaria e onde estás. Leva menos de um minuto.' },
+          { t: 'O mecânico recebe o alerta', d: 'Os profissionais verificados na tua zona são notificados de imediato.' },
+          { t: 'Assistência a caminho', d: 'Aceitam o pedido e acompanhas a chegada em tempo real.' },
+        ],
+        catEyebrow: 'Categorias', catTitle: 'Qual é o problema?', catSub: 'Escolhe a área da avaria — tratamos do resto.',
+        categories: ['Motor', 'Bateria', 'Pneu', 'Eletricidade', 'Travões', 'Aquecimento'],
+        mechEyebrow: 'Para mecânicos e oficinas', mechTitle: 'Recebe pedidos na tua zona',
+        mechSub: 'Junta-te à rede AutoPronto e recebe alertas de clientes perto de ti. Aceitas os trabalhos que quiseres, quando quiseres.',
+        mechCta: 'Aceder ao painel',
+        mechBullets: ['Alertas em tempo real na tua zona', 'Escolhes que trabalhos aceitar', 'Pagamento garantido e sem burocracia', 'Perfil verificado e avaliado'],
+        footTag: 'Assistência automóvel ao domicílio, em todo o país.',
+        footRights: '© 2026 AutoPronto. Todos os direitos reservados.',
+        footCols: [
+          { h: 'Serviços', items: ['Assistência', 'Emergência', 'Domicílio', 'Reboque'] },
+          { h: 'Empresa', items: ['Sobre nós', 'Oficinas parceiras', 'Carreiras', 'Contactos'] },
+          { h: 'Apoio', items: ['Centro de ajuda', 'Termos', 'Privacidade'] },
+        ],
+        steps: ['Serviço', 'Problema', 'Localização', 'Confirmar'],
+        back: 'Voltar', next: 'Continuar', cancel: 'Cancelar',
+        s1t: 'Que tipo de ajuda precisas?', s1s: 'Escolhe o serviço mais adequado à tua situação.',
+        s2t: 'Qual é o problema?', s2s: 'Seleciona a categoria e descreve o que se passa.',
+        s2desc: 'Descreve o problema', s2ph: 'Ex.: o carro não arranca e ouço um clique ao rodar a chave...',
+        urgN: 'Normal', urgU: 'Urgente', urgNd: 'Posso esperar', urgUd: 'Preciso de ajuda já',
+        s3t: 'Onde estás?', s3s: 'Confirma a localização para enviarmos o mecânico certo.',
+        locMap: 'Localização atual', locAddr: 'Inserir morada', locPh: 'Rua, número, cidade',
+        locHint: 'A tua localização', locAcc: 'Precisão ±20 m',
+        s4t: 'Confirma o teu pedido', s4s: 'Revê os detalhes e deixa o teu contacto.',
+        namePh: 'Nome', phonePh: 'Telemóvel', submit: 'Enviar pedido',
+        sumSvc: 'Serviço', sumCat: 'Avaria', sumUrg: 'Urgência', sumLoc: 'Local',
+        okT: 'Pedido enviado!', okS: 'Os mecânicos na tua zona foram notificados. Vais receber uma confirmação assim que alguém aceitar.',
+        okMech: 'Ver painel do mecânico', okNew: 'Novo pedido', okHome: 'Voltar ao início',
+        mTitle: 'Painel do mecânico', mOnline: 'Disponível', mOffline: 'Indisponível',
+        mBack: 'Ver site', mNewSec: 'Novos pedidos', mActiveSec: 'Trabalhos aceites',
+        accept: 'Aceitar', decline: 'Recusar', navigate: 'Navegar', call: 'Ligar',
+        accepted: 'Aceite', declined: 'Recusado', newTag: 'NOVO', away: 'a', minsAgo: 'há {n} min',
+        mStats: [ { v: '7', l: 'Pedidos hoje' }, { v: '312€', l: 'Ganhos hoje' }, { v: '4,9★', l: 'Avaliação' }, { v: '14 min', l: 'Resposta média' } ],
+        mEmpty: 'Sem novos pedidos de momento. Vais ser notificado quando alguém precisar de ajuda perto de ti.',
+        alertBanner: '{n} novo(s) pedido(s) na tua zona',
+      },
+      en: {
+        brandTag: 'Car assistance',
+        navHow: 'How it works', navServices: 'Services', navCat: 'Problems', navMech: "I'm a mechanic",
+        ctaRequest: 'Request help', ctaMechPanel: 'Mechanic panel',
+        heroBadge: '24/7 roadside assistance nationwide',
+        heroT1: 'Help for your car,', heroTG: 'wherever you are.',
+        heroSub: 'Book a repair, call a mechanic to your door or request a tow in minutes. Verified professionals near you — no endless phone calls.',
+        heroCta: 'Request help', heroEmerg: 'Emergency now',
+        stats: [ { v: '18 min', l: 'Avg. arrival time' }, { v: '340+', l: 'Verified mechanics' }, { v: '2,500', l: 'Partner workshops' }, { v: '4.8★', l: 'Average rating' } ],
+        svcEyebrow: 'Services', svcTitle: 'How we can help', svcCta: 'Request →',
+        services: [
+          { t: 'Assistance', d: 'Book a repair at a partner workshop at a time that suits you.' },
+          { t: 'Emergency', d: 'Urgent roadside help, 24 hours a day, 7 days a week.' },
+          { t: 'Mobile mechanic', d: 'The professional comes to you, at home or on the road.' },
+          { t: 'Towing', d: 'Safe transport of your vehicle to the workshop.' },
+          { t: 'Nearby workshops', d: 'Find and compare verified workshops near you.' },
+        ],
+        howEyebrow: 'How it works', howTitle: 'Help in three steps',
+        howSteps: [
+          { t: 'Describe the problem', d: 'Pick the service, the fault category and your location. Under a minute.' },
+          { t: 'The mechanic gets the alert', d: 'Verified professionals in your area are notified instantly.' },
+          { t: 'Help on the way', d: 'They accept the request and you track arrival in real time.' },
+        ],
+        catEyebrow: 'Categories', catTitle: "What's the problem?", catSub: 'Pick the fault area — we handle the rest.',
+        categories: ['Engine', 'Battery', 'Tyre', 'Electrics', 'Brakes', 'Cooling'],
+        mechEyebrow: 'For mechanics & workshops', mechTitle: 'Get jobs in your area',
+        mechSub: 'Join the AutoPronto network and receive alerts from clients near you. Accept the jobs you want, when you want.',
+        mechCta: 'Open the panel',
+        mechBullets: ['Real-time alerts in your area', 'You choose which jobs to accept', 'Guaranteed payment, no paperwork', 'Verified, rated profile'],
+        footTag: 'Car assistance at your door, nationwide.',
+        footRights: '© 2026 AutoPronto. All rights reserved.',
+        footCols: [
+          { h: 'Services', items: ['Assistance', 'Emergency', 'Mobile', 'Towing'] },
+          { h: 'Company', items: ['About us', 'Partner workshops', 'Careers', 'Contact'] },
+          { h: 'Support', items: ['Help center', 'Terms', 'Privacy'] },
+        ],
+        steps: ['Service', 'Problem', 'Location', 'Confirm'],
+        back: 'Back', next: 'Continue', cancel: 'Cancel',
+        s1t: 'What kind of help do you need?', s1s: 'Choose the service that best fits your situation.',
+        s2t: "What's the problem?", s2s: 'Select the category and describe what happened.',
+        s2desc: 'Describe the problem', s2ph: "e.g. the car won't start and I hear a click when I turn the key...",
+        urgN: 'Normal', urgU: 'Urgent', urgNd: 'I can wait', urgUd: 'I need help now',
+        s3t: 'Where are you?', s3s: 'Confirm your location so we send the right mechanic.',
+        locMap: 'Current location', locAddr: 'Enter address', locPh: 'Street, number, city',
+        locHint: 'Your location', locAcc: 'Accuracy ±20 m',
+        s4t: 'Confirm your request', s4s: 'Review the details and leave your contact.',
+        namePh: 'Name', phonePh: 'Phone', submit: 'Send request',
+        sumSvc: 'Service', sumCat: 'Fault', sumUrg: 'Urgency', sumLoc: 'Location',
+        okT: 'Request sent!', okS: 'Mechanics in your area have been notified. You will get a confirmation as soon as someone accepts.',
+        okMech: 'View mechanic panel', okNew: 'New request', okHome: 'Back to home',
+        mTitle: 'Mechanic panel', mOnline: 'Available', mOffline: 'Unavailable',
+        mBack: 'View site', mNewSec: 'New requests', mActiveSec: 'Accepted jobs',
+        accept: 'Accept', decline: 'Decline', navigate: 'Navigate', call: 'Call',
+        accepted: 'Accepted', declined: 'Declined', newTag: 'NEW', away: 'away', minsAgo: '{n} min ago',
+        mStats: [ { v: '7', l: 'Requests today' }, { v: '€312', l: 'Earnings today' }, { v: '4.9★', l: 'Rating' }, { v: '14 min', l: 'Avg. response' } ],
+        mEmpty: 'No new requests right now. You will be notified when someone needs help near you.',
+        alertBanner: '{n} new request(s) in your area',
+      },
+    };
+  }
+
+  ic(name) {
+    const P = (d) => React.createElement('path', { d });
+    const C = (cx, cy, r) => React.createElement('circle', { cx, cy, r });
+    const R = (x, y, w, h, rx) => React.createElement('rect', { x, y, width: w, height: h, rx });
+    const L = (x1, y1, x2, y2) => React.createElement('line', { x1, y1, x2, y2 });
+    const m = {
+      assist: [R(3, 4, 18, 18, 2), L(16, 2, 16, 6), L(8, 2, 8, 6), L(3, 10, 21, 10)],
+      emergency: [P('M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'), L(12, 9, 12, 13), L(12, 17, 12.01, 17)],
+      home: [P('M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'), P('M9 22V12h6v10')],
+      tow: [R(1, 3, 15, 13, 0), P('M16 8h4l3 3v5h-7'), C(5.5, 18.5, 2.5), C(18.5, 18.5, 2.5)],
+      nearby: [P('M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'), C(12, 10, 3)],
+      motor: [C(12, 12, 3), P('M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z')],
+      bateria: [R(1, 6, 18, 12, 2), L(23, 10, 23, 14), L(6, 10, 6, 14), L(10, 9, 10, 15), L(14, 10, 14, 14)],
+      pneu: [C(12, 12, 10), C(12, 12, 3.4)],
+      eletricidade: [P('M13 2 3 14h9l-1 8 10-12h-9l1-8z')],
+      travoes: [C(12, 12, 9), C(12, 12, 3.2), L(12, 3, 12, 5.5), L(12, 18.5, 12, 21), L(3, 12, 5.5, 12), L(18.5, 12, 21, 12)],
+      aquecimento: [P('M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z')],
+      bell: [P('M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9'), P('M13.73 21a2 2 0 0 1-3.46 0')],
+      check: [P('M20 6 9 17l-5-5')],
+      phone: [P('M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z')],
+      nav: [P('M3 11l19-9-9 19-2-8-8-2z')],
+      arrow: [L(5, 12, 19, 12), P('M12 5l7 7-7 7')],
+      x: [L(18, 6, 6, 18), L(6, 6, 18, 18)],
+      pin: [P('M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'), C(12, 10, 3)],
+      bolt: [P('M13 2 3 14h9l-1 8 10-12h-9l1-8z')],
+    };
+    return React.createElement('svg', { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }, (m[name] || []).map((el, i) => React.cloneElement(el, { key: i })));
+  }
+
+  go(screen) { this.setState({ screen }); window.scrollTo(0, 0); }
+  startRequest(service, step) {
+    this.setState({ screen: 'request', step: step || 1, reqService: service || '', reqCategory: '', reqProblem: '', reqUrgency: 'normal', reqLocMode: 'map', reqAddress: '', reqName: '', reqPhone: '' });
+    window.scrollTo(0, 0);
+  }
+  next() { this.setState(s => ({ step: Math.min(4, s.step + 1) })); window.scrollTo(0, 0); }
+  back() { this.setState(s => ({ step: Math.max(1, s.step - 1) })); window.scrollTo(0, 0); }
+  canNext() {
+    const s = this.state;
+    if (s.step === 1) return !!s.reqService;
+    if (s.step === 2) return !!s.reqCategory;
+    if (s.step === 3) return s.reqLocMode === 'map' || s.reqAddress.trim().length > 3;
+    return true;
+  }
+  submit() {
+    const s = this.state;
+    const id = 1000 + s.seq + 1;
+    const req = { id, service: s.reqService, category: s.reqCategory, problem: s.reqProblem || (this.state.lang === 'pt' ? 'Sem descrição adicional.' : 'No further description.'), urgency: s.reqUrgency, address: s.reqLocMode === 'map' ? (this.state.lang === 'pt' ? 'Localização GPS partilhada' : 'Shared GPS location') : s.reqAddress, dist: (0.5 + Math.random() * 4).toFixed(1), ago: 0, status: 'new', isNew: true };
+    this.setState(st => ({ requests: [req, ...st.requests], seq: st.seq + 1, step: 5 }));
+    window.scrollTo(0, 0);
+  }
+  setReq(k, v) { this.setState({ [k]: v }); }
+  setStatus(id, status) { this.setState(st => ({ requests: st.requests.map(r => r.id === id ? { ...r, status, isNew: false } : r) })); }
+
+  renderVals() {
+    const S = this.state;
+    const accent = this.props.accent || '#C9A227';
+    const brandName = this.props.brandName || 'AutoPronto';
+    const t = this.DICT[S.lang];
+    const SVC = ['assist', 'emergency', 'home', 'tow', 'nearby'];
+    const SVC_TONE = { assist: 'var(--gold)', emergency: 'var(--hyrox)', home: 'var(--wellness)', tow: 'var(--combat)', nearby: 'var(--pilates)' };
+    const CAT = ['motor', 'bateria', 'pneu', 'eletricidade', 'travoes', 'aquecimento'];
+    const CAT_TONE = { motor: 'var(--hyrox)', bateria: 'var(--gold)', pneu: 'var(--ink)', eletricidade: 'var(--wellness)', travoes: 'var(--combat)', aquecimento: '#E08A1E' };
+
+    const services = SVC.map((id, i) => ({
+      id, tone: SVC_TONE[id], icon: this.ic(id),
+      title: t.services[i].t, desc: t.services[i].d,
+      selected: S.reqService === id,
+      selColor: S.reqService === id ? 'var(--gold)' : 'var(--border-subtle)',
+      onGo: () => this.startRequest(id, 2),
+      onPick: () => this.setReq('reqService', id),
+    }));
+    const categories = CAT.map((id, i) => ({
+      id, tone: CAT_TONE[id], icon: this.ic(id), name: t.categories[i],
+      selected: S.reqCategory === id,
+      selColor: S.reqCategory === id ? 'var(--gold)' : 'var(--border-subtle)',
+      onGoLanding: () => { this.startRequest('assist', 2); this.setReq('reqCategory', id); },
+      onPick: () => this.setReq('reqCategory', id),
+    }));
+    const svcLabel = (id) => t.services[SVC.indexOf(id)] ? t.services[SVC.indexOf(id)].t : id;
+    const catLabel = (id) => t.categories[CAT.indexOf(id)] || id;
+
+    const howSteps = t.howSteps.map((h, i) => ({ n: '0' + (i + 1), t: h.t, d: h.d }));
+
+    const decorate = (r) => ({
+      ...r,
+      icon: this.ic(r.service),
+      tone: SVC_TONE[r.service],
+      svcLabel: svcLabel(r.service),
+      catLabel: catLabel(r.category),
+      urgLabel: r.urgency === 'urgent' ? t.urgU : t.urgN,
+      isUrgent: r.urgency === 'urgent',
+      agoLabel: r.ago === 0 ? (S.lang === 'pt' ? 'agora' : 'now') : t.minsAgo.replace('{n}', r.ago),
+      onAccept: () => this.setStatus(r.id, 'accepted'),
+      onDecline: () => this.setStatus(r.id, 'declined'),
+    });
+    const newReqs = S.requests.filter(r => r.status === 'new').map(decorate);
+    const activeReqs = S.requests.filter(r => r.status === 'accepted').map(decorate);
+    const newCount = newReqs.length;
+
+    return {
+      accent, brandName, brandTag: t.brandTag, t,
+      lang: S.lang, isPT: S.lang === 'pt', isEN: S.lang === 'en',
+      setPT: () => this.setState({ lang: 'pt' }), setEN: () => this.setState({ lang: 'en' }),
+      ptBg: S.lang === 'pt' ? 'var(--cream)' : 'transparent', enBg: S.lang === 'en' ? 'var(--cream)' : 'transparent',
+      ptColor: S.lang === 'pt' ? 'var(--ink)' : 'var(--ink-45)', enColor: S.lang === 'en' ? 'var(--ink)' : 'var(--ink-45)',
+      isLanding: S.screen === 'landing', isRequest: S.screen === 'request', isMechanic: S.screen === 'mechanic',
+      goHome: () => this.go('landing'), goMechanic: () => this.go('mechanic'),
+      startRequestBtn: () => this.startRequest('', 1), heroEmergBtn: () => this.startRequest('emergency', 2),
+      services, categories, howSteps, heroStats: t.stats, mechBullets: t.mechBullets, footCols: t.footCols,
+      // request flow
+      step: S.step, isStep1: S.step === 1, isStep2: S.step === 2, isStep3: S.step === 3, isStep4: S.step === 4, isDone: S.step === 5,
+      stepList: t.steps.map((label, i) => ({ label, num: i + 1, activeColor: S.step >= i + 1 ? 'var(--gold)' : 'var(--border-default)' })),
+      stepPct: (Math.min(S.step, 4) / 4 * 100) + '%',
+      back: () => this.back(), nextBtn: () => { if (this.canNext()) this.next(); }, canNextOpacity: this.canNext() ? '1' : '0.4', cancelBtn: () => this.go('landing'),
+      reqProblem: S.reqProblem, onProblem: (e) => this.setReq('reqProblem', e.target.value),
+      reqUrgency: S.reqUrgency,
+      urgNColor: S.reqUrgency === 'normal' ? 'var(--gold)' : 'var(--border-subtle)',
+      urgUColor: S.reqUrgency === 'urgent' ? 'var(--hyrox)' : 'var(--border-subtle)',
+      setUrgN: () => this.setReq('reqUrgency', 'normal'), setUrgU: () => this.setReq('reqUrgency', 'urgent'),
+      reqLocMode: S.reqLocMode, locAddrOpen: S.reqLocMode === 'address',
+      locMapBg: S.reqLocMode === 'map' ? 'var(--cream)' : 'var(--white)', locAddrBg: S.reqLocMode === 'address' ? 'var(--cream)' : 'var(--white)',
+      setLocMap: () => this.setReq('reqLocMode', 'map'), setLocAddr: () => this.setReq('reqLocMode', 'address'),
+      reqAddress: S.reqAddress, onAddress: (e) => this.setReq('reqAddress', e.target.value),
+      reqName: S.reqName, onName: (e) => this.setReq('reqName', e.target.value),
+      reqPhone: S.reqPhone, onPhone: (e) => this.setReq('reqPhone', e.target.value),
+      submitBtn: () => this.submit(),
+      sumService: svcLabel(S.reqService), sumCategory: catLabel(S.reqCategory) || '—',
+      sumUrgency: S.reqUrgency === 'urgent' ? t.urgU : t.urgN,
+      sumLocation: S.reqLocMode === 'map' ? t.locMap : (S.reqAddress || '—'),
+      resetToMech: () => this.go('mechanic'), resetHome: () => this.startRequest('', 1) || this.go('landing'),
+      goHomeFromDone: () => this.go('landing'),
+      // mechanic
+      mechOnlineBool: S.mechOnline, mechOfflineBool: !S.mechOnline, mechOnlineColor: S.mechOnline ? 'var(--pilates)' : 'var(--ink-40)', toggleOnline: () => this.setState(s => ({ mechOnline: !s.mechOnline })),
+      newReqs, activeReqs, newCount, hasNew: newCount > 0, noNew: newCount === 0,
+      mechStats: t.mechStats,
+      alertText: t.alertBanner.replace('{n}', newCount),
+    };
+  }
+}
+</script>
+</body>
+</html>
